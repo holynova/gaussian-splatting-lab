@@ -1,10 +1,12 @@
 # Gaussian Splatting Lab
 
-[中文](README.md) · v1.0.1 · [GitHub](https://github.com/holynova/gaussian-splatting-lab)
+[中文](README.md) · [Launch lab](https://tools.xiaosang.cc/gaussian-splatting-lab/) · v1.0.1 · [GitHub](https://github.com/holynova/gaussian-splatting-lab)
 
 How do thousands of points become a bird's feathers? Rotate three scenes and inspect how position, projected shape and opacity change the image. The interactive controls and guided lessons are in Chinese.
 
 ![Kingfisher rendered with Gaussian splats and live controls](assets/screenshot.png)
+
+[![Scan to open the lab](assets/qr.png)](https://tools.xiaosang.cc/gaussian-splatting-lab/)
 
 ## Three-minute walkthrough
 

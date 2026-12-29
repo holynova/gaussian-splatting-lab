@@ -1,10 +1,12 @@
 # 高斯泼溅实验室
 
-[English](README.en.md) · v1.0.1 · [GitHub](https://github.com/holynova/gaussian-splatting-lab)
+[English](README.en.md) · [打开实验室](https://tools.xiaosang.cc/gaussian-splatting-lab/) · v1.0.1 · [GitHub](https://github.com/holynova/gaussian-splatting-lab)
 
 同一只翠鸟，为什么从几万个点变成了连贯的羽毛？用三个可旋转的场景，逐步观察点的位置、椭圆的方向和颜色叠加。
 
 ![翠鸟高斯泼溅与实时渲染控制](assets/screenshot.png)
+
+[![扫码体验](assets/qr.png)](https://tools.xiaosang.cc/gaussian-splatting-lab/)
 
 使用支持 WebGL 2 的浏览器访问 http://127.0.0.1:5187/ 。首次安装运行 `pnpm install`，然后用 `pnpm dev --host 127.0.0.1 --port 5187` 启动。保持服务运行，在装有 Chrome 的机器上执行 `pnpm test`。用 `pnpm run build` 重建 dist。
 
