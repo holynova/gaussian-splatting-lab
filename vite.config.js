@@ -1,1 +1,3 @@
-export default ({command,isPreview})=>({base:command==='build'||isPreview?'/gaussian-splatting-lab/':'/'})
+export default ({command,isPreview}) => command === 'build' || isPreview
+  ? { base: '/gaussian-splatting-lab/' }
+  : {}
