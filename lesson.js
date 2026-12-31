@@ -16,7 +16,7 @@ export function lesson(){
  let [title,body,label,min,max,value,unit]=pages[i],front=true
  $('#steps').innerHTML=pages.map(([name],k)=>`<button class="${i===k?'active':''}">${k+1} ${name}</button>`).join('')
  Array.from($('#steps').children).forEach((el,k)=>el.onclick=()=>{i=k;show()})
- $('#lesson').innerHTML=(i===3?'<h3>多视角照片 → 优化高斯 → 新视角</h3>':'<canvas width="1080" height="400"></canvas>')+'<p>'+body+'</p>'+(i===3?'<p>本实验室的三个场景用程序生成，颜色固定。这里演示渲染过程，省略了照片训练和随视角变化的颜色。</p>':`<label for="param">${label}<output></output></label><input type="range" id="param" min="${min}" max="${max}" value="${value}">`)+(i===2?'<button id="swap">交换前后层 ⇄</button>':'')
+ $('#lesson').innerHTML=(i===3?'<h3>多视角照片 → 优化高斯 → 新视角</h3>':'<canvas width="1080" height="400"></canvas>')+'<p>'+body+'</p>'+(i===3?'<p>画室和音乐厅从单张全景估算深度，沿视线布置高斯，按区域近似排序。侧移只能展现有限视差，无法看到物体背面。其余三个物体由程序生成。两者都没有使用多视角训练。</p>':`<label for="param">${label}<output></output></label><input type="range" id="param" min="${min}" max="${max}" value="${value}">`)+(i===2?'<button id="swap">交换前后层 ⇄</button>':'')
  if(i<3) $('#lesson').insertAdjacentHTML('beforeend','<details><summary>查看公式</summary><code>'+math[i][0]+'</code><p>'+math[i][1]+'</p></details>')
  $('#prev').disabled=!i;$('#next').textContent=i===3?'返回实验':'下一步 →'
  if(i===3)return

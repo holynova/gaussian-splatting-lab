@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><link rel="icon" href="/gaussian-splatting-lab/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高斯泼溅实验室 · 3DGS Lab</title><meta name="description" content="旋转翠鸟、水母和土星，用交互实验理解三维高斯泼溅的投影与透明度合成。">
+<html lang="zh-CN"><head><link rel="icon" href="/gaussian-splatting-lab/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高斯泼溅实验室 · 3DGS Lab</title><meta name="description" content="环视音乐厅与画室，旋转翠鸟、水母和土星，用交互实验理解三维高斯泼溅的投影与透明度合成。">
 <meta property="og:title" content="高斯泼溅实验室 · 3DGS Lab">
 <meta property="og:type" content="website">
 <meta property="og:description" content="从点云到连续画面，动手探索三维高斯泼溅。">
 <meta property="og:url" content="https://tools.xiaosang.cc/gaussian-splatting-lab/">
 <meta property="og:image" content="https://tools.xiaosang.cc/gaussian-splatting-lab/cover.jpg">
-<script defer src="https://cloud.umami.is/script.js" data-domains="tools.xiaosang.cc" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>  <script type="module" crossorigin src="/gaussian-splatting-lab/assets/index-D2HaslM4.js"></script>
-  <link rel="stylesheet" crossorigin href="/gaussian-splatting-lab/assets/index-B2Zc_8tz.css">
+<script defer src="https://cloud.umami.is/script.js" data-domains="tools.xiaosang.cc" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>  <script type="module" crossorigin src="/gaussian-splatting-lab/assets/index-M5YJ1ItE.js"></script>
+  <link rel="stylesheet" crossorigin href="/gaussian-splatting-lab/assets/index-CcB4zMyC.css">
 </head>
 <body>
 <header><div class="brand"><svg width="38" height="38" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="rotate(-37)"><ellipse rx="20" ry="9"/><ellipse rx="20" ry="9" cy="-5" opacity=".65"/><ellipse rx="20" ry="9" cy="5" opacity=".65"/><circle r="3" fill="currentColor"/></g></svg>高斯泼溅 <small>3DGS LAB</small></div>
@@ -14,19 +14,25 @@
 <div class="links"><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" target="_blank" rel="noopener">原始论文 <i data-lucide="arrow-up-right"></i></a><button id="share" aria-label="分享卡片" title="分享卡片"><i data-lucide="share-2"></i></button><button id="full" title="切换全屏"><i data-lucide="maximize"></i></button></div></header>
 <main>
 <section id="stage">
+<canvas id="room" aria-label="室内全景，拖动环视，滚轮缩放，A D 侧移"></canvas>
 <canvas id="canvas" aria-label="可拖动旋转的三维高斯场景"></canvas>
+<div id="shade"></div>
+<div id="loading" role="status">正在载入空间…</div>
 <div class="caption"><div class="eyebrow" id="serial"></div><h1 id="title"></h1><div id="count"></div></div>
-<div class="camera"><button id="spin" title="自动旋转"><i data-lucide="orbit"></i></button><button id="home" title="重置视角"><i data-lucide="scan"></i></button></div>
+<div id="wipe" hidden><button aria-label="拖动分屏" role="slider" aria-valuemin="5" aria-valuemax="95"><i data-lucide="chevrons-left-right"></i></button><span>点云</span><span>泼溅</span></div>
+<div class="camera"><button id="section" title="从侧面观察高斯的空间分布"><i data-lucide="box"></i><span>空间剖视</span></button><button id="compare"><i data-lucide="columns-2"></i>分屏对比</button><button id="spin" title="自动旋转"><i data-lucide="orbit"></i></button><button id="home" title="重置视角"><i data-lucide="scan"></i></button></div>
+<div id="stops"></div>
+<div id="nudge"><button title="向左侧移" id="left">←</button><span>侧移</span><button title="向右侧移" id="right">→</button></div>
 <div class="guide"><i data-lucide="mouse"></i>拖动旋转 <span></span> 滚轮缩放</div>
-<div id="scenes"></div>
+<div id="rail"><div id="scenes"></div></div>
 </section>
 <aside>
 <div class="heading"><h2><i data-lucide="sliders-horizontal"></i>渲染控制</h2><button id="reset"><i data-lucide="rotate-ccw"></i>重置</button></div>
-<h3>显示模式</h3>
+<div class="subhead"><h3>显示模式</h3><button id="depth"><i data-lucide="layers"></i>相对深度</button></div>
 <div id="modes"><button><i data-lucide="scatter-chart"></i>点云</button><button><i data-lucide="circle-dashed"></i>椭圆</button><button class="active"><i data-lucide="blend"></i>泼溅</button></div>
 <p id="desc"></p>
 <div id="controls"></div>
-<div class="note"><b><i data-lucide="lightbulb"></i>试试看<button id="demo">▷ 播放演示</button></b><p id="tip"></p><button id="go">拆解成像原理 <i data-lucide="arrow-right"></i></button></div>
-<footer><a href="https://github.com/holynova/gaussian-splatting-lab" target="_blank" rel="noopener">GitHub ↗</a><span id="version"></span></footer></aside></main>
+<div class="note"><b><i data-lucide="lightbulb"></i>试试看<button id="demo">▷ 播放演示</button></b><p id="tip"></p><p id="sectionTip" hidden>从侧面看，椅背或画框会和墙面分离。打开相对深度，金色更近，蓝色更远。</p><button id="go">拆解成像原理 <i data-lucide="arrow-right"></i></button></div>
+<div id="credit"></div><footer><a href="https://github.com/holynova/gaussian-splatting-lab" target="_blank" rel="noopener">GitHub ↗</a><span id="version"></span></footer></aside></main>
 <dialog><div class="heading"><h2>原理拆解</h2><button id="close" aria-label="关闭"><i data-lucide="x"></i></button></div><div id="steps"></div><div id="lesson"></div><div class="bottom"><button id="prev">上一步</button><button id="next">下一步</button></div></dialog>
 <dialog id="card"><div class="heading"><h2>分享实验室</h2><button aria-label="关闭" onclick="this.closest('dialog').close()">✕</button></div><img alt="高斯泼溅实验室分享卡"><p aria-live="polite"></p><div class="bottom"><button id="copy">复制链接</button><button id="save">下载 PNG</button><button id="native">系统分享</button></div></dialog></body></html>

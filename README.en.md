@@ -1,12 +1,22 @@
 # Gaussian Splatting Lab
 
-[中文](README.md) · [Launch lab](https://tools.xiaosang.cc/gaussian-splatting-lab/) · v1.0.1 · [GitHub](https://github.com/holynova/gaussian-splatting-lab)
+[中文](README.md) · [Launch lab](https://tools.xiaosang.cc/gaussian-splatting-lab/) · v1.1.0 · [GitHub](https://github.com/holynova/gaussian-splatting-lab)
 
 How do thousands of points become a bird's feathers? Rotate three scenes and inspect how position, projected shape and opacity change the image. The interactive controls and guided lessons are in Chinese.
 
-![Kingfisher rendered with Gaussian splats and live controls](assets/screenshot.png)
+![Concert hall split comparison between sparse point cloud and Gaussian splats](assets/screenshot.png)
 
 [![Scan to open the lab](assets/qr.png)](https://tools.xiaosang.cc/gaussian-splatting-lab/)
+
+## Interior tours
+
+Explore an artist’s studio and a concert hall. Press 1–4 to jump between details, drag to look around, zoom with the wheel or pinch, and use A/D for limited parallax. Compare sparse samples against dense splats with a draggable divider. Orbit a cutaway or color the points by relative depth.
+
+![Artist’s Studio](assets/studio.jpg)
+
+![Concert Hall](assets/hall.jpg)
+
+Each room uses one CC0 panorama from Poly Haven, progressively loaded at 4K and 8K, with depth estimated by Depth Anything V2 Small. Hidden surfaces cannot be recovered. Novel angles may expose gaps. See [sources and preprocessing](scripts/INTERIORS.md).
 
 ## Three-minute walkthrough
 
@@ -21,6 +31,6 @@ Use a WebGL 2 browser and pnpm. Install with `pnpm install`, start with `pnpm de
 
 ## Rendering model
 
-Reproducible procedural samples store a center, three scaled axes, constant RGB and opacity. The CPU sorts centers back to front. WebGL 2 projects covariance using the local perspective Jacobian, adds a 0.24 px² low-pass term and composites alpha within three standard deviations. Outline mode traces 1.65σ. Center sorting can cause popping where splats intersect. The demo omits photo training, spherical harmonics and tiled rasterization.
+For the three objects, reproducible procedural samples store a center, three scaled axes, constant RGB and opacity. The CPU sorts centers back to front. WebGL 2 projects covariance using the local perspective Jacobian, adds a 0.24 px² low-pass term and composites alpha within three standard deviations. Outline mode traces 1.65σ. Center sorting can cause popping where splats intersect. The demo omits photo training, spherical harmonics and tiled rasterization.
 
 Based on [Kerbl et al., SIGGRAPH 2023](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/).
